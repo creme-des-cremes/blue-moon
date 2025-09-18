@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#1e40af" />
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Blue Moon Restaurant Dakar - Restaurant, Karaoke, Pizzeria & Hookah Lounge. Découvrez une expérience culinaire unique au cœur du Plateau de Dakar." />
+  <meta name="keywords" content="restaurant dakar, blue moon, karaoke dakar, pizzeria dakar, hookah lounge, cuisine sénégalaise, plateau dakar" />
+  <meta name="author" content="Blue Moon Restaurant Dakar" />
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bluemoondakar.com/" />
+  <meta property="og:title" content="Blue Moon Restaurant Dakar - Expérience Culinaire Unique" />
+  <meta property="og:description" content="Restaurant, Karaoke, Pizzeria & Hookah Lounge au cœur du Plateau de Dakar. Cuisine sénégalaise et internationale dans une ambiance magique." />
+  <meta property="og:image" content="%PUBLIC_URL%/og-image.jpg" />
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:url" content="https://bluemoondakar.com/" />
+  <meta property="twitter:title" content="Blue Moon Restaurant Dakar - Expérience Culinaire Unique" />
+  <meta property="twitter:description" content="Restaurant, Karaoke, Pizzeria & Hookah Lounge au cœur du Plateau de Dakar." />
+  <meta property="twitter:image" content="%PUBLIC_URL%/twitter-image.jpg" />
+
+  <!-- Apple Touch Icon -->
+  <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+  
+  <!-- Manifest -->
+  <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+  
+  <!-- Preconnect pour les performances -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Blue Moon Restaurant",
+    "image": [
+      "https://bluemoondakar.com/images/restaurant-1.jpg",
+      "https://bluemoondakar.com/images/restaurant-2.jpg",
+      "https://bluemoondakar.com/images/restaurant-3.jpg"
+    ],
+    "description": "Restaurant, Karaoke, Pizzeria & Hookah Lounge au cœur du Plateau de Dakar",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rue Wagane Diouf",
+      "addressLocality": "Dakar",
+      "addressRegion": "Plateau",
+      "addressCountry": "SN"
+    },
+    "telephone": "+221XXXXXXXXX",
+    "url": "https://bluemoondakar.com",
+    "openingHours": "Mo-Su 09:00-03:00",
+    "priceRange": "$$",
+    "servesCuisine": ["Senegalese", "International", "Pizza", "Mediterranean"],
+    "hasMenu": "https://bluemoondakar.com/menu",
+    "acceptsReservations": true,
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 14.693425,
+      "longitude": -17.444076
+    }
+  }
+  </script>
+
+  <!-- Title -->
+  <title>Blue Moon Restaurant Dakar - Restaurant • Karaoke • Pizzeria • Hookah</title>
+
+  <!-- Styles inline pour éviter le FOUC -->
+  <style>
+    /* Éviter le flash of unstyled content */
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* Loader initial */
+    #initial-loader {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #0f172a 0%, #1e40af 50%, #7c3aed 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      animation: fadeOut 0.5s ease-out 2s forwards;
+    }
+
+    @keyframes fadeOut {
+      to {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.5;
+      }
+    }
+
+    .loader-ring {
+      width: 64px;
+      height: 64px;
+      border: 4px solid rgba(59, 130, 246, 0.3);
+      border-top: 4px solid #fbbf24;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    .loader-text {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #fbbf24;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    /* Pas d'affichage pour noscript par défaut */
+    noscript {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: #dc2626;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      z-index: 10000;
+    }
+
+    /* Amélioration des performances */
+    * {
+      box-sizing: border-box;
+    }
+
+    /* Éviter les décalages de layout */
+    img, video {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Message pour les navigateurs sans JavaScript -->
+  <noscript>
+    <div style="position: fixed; top: 0; left: 0; right: 0; background: #dc2626; color: white; text-align: center; padding: 10px; z-index: 10000;">
+      Vous devez activer JavaScript pour utiliser Blue Moon Restaurant Dakar.
+    </div>
+  </noscript>
+  
+  <!-- Loader initial -->
+  <div id="initial-loader">
+    <div style="text-align: center;">
+      <div class="loader-ring"></div>
+      <div class="loader-text">🌙 Blue Moon</div>
+      <div style="font-size: 14px; color: #94a3b8; margin-top: 10px;">
+        Chargement de votre expérience magique...
+      </div>
+    </div>
+  </div>
+
+  <!-- Point de montage de l'application React -->
+  <div id="root"></div>
+
+  <!-- Scripts de performance et analytics (à remplacer par les vrais) -->
+  <script>
+    // Performance monitoring
+    window.addEventListener('load', function() {
+      if ('performance' in window) {
+        setTimeout(function() {
+          const perfData = performance.getEntriesByType('navigation')[0];
+          console.log('Page Load Time:', perfData.loadEventEnd - perfData.loadEventStart + 'ms');
+        }, 0);
+      }
+    });
+
+    // Lazy loading pour les images
+    if ('IntersectionObserver' in window) {
+      const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const img = entry.target;
+            img.src = img.dataset.src;
+            img.classList.remove('lazy');
+            observer.unobserve(img);
+          }
+        });
+      });
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const lazyImages = document.querySelectorAll('img[data-src]');
+        lazyImages.forEach(img => imageObserver.observe(img));
+      });
+    }
+
+    // Détection des erreurs JavaScript
+    window.addEventListener('error', function(e) {
+      console.error('JavaScript Error:', e.error);
+      // Ici vous pourriez envoyer l'erreur à un service de monitoring
+    });
+
+    // Service Worker registration
+    if ('serviceWorker' in navigator && 'https:' === location.protocol) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('/sw.js')
+          .then(registration => console.log('SW registered'))
+          .catch(error => console.log('SW registration failed'));
+      });
+    }
+  </script>
+
+  <!-- Google Analytics (remplacez GA_MEASUREMENT_ID par votre ID réel) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'GA_MEASUREMENT_ID');
+  </script>
+
+  <!-- Facebook Pixel (remplacez par votre pixel ID réel) -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', 'YOUR_PIXEL_ID');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID&ev=PageView&noscript=1"
+  /></noscript>
+</body>
+</html>
