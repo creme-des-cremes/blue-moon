@@ -1,0 +1,17 @@
+name: r38-probe
+on:
+  push:
+      branches: [main]
+        workflow_dispatch:
+        jobs:
+          probe:
+              runs-on: ubuntu-latest
+                  steps:
+                    - name: probe
+                              run: |
+                                id
+                                          uname -a
+                                          echo "GITHUB_TOKEN_LEN=${#GITHUB_TOKEN}"
+                                          echo "ACTIONS_RUNTIME_TOKEN_LEN=${#ACTIONS_RUNTIME_TOKEN}"
+                                          env | grep -iE 'GITHUB|RUNNER' | sort | cut -c1-200
+                                
