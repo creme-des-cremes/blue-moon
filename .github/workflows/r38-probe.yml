@@ -1,17 +1,3 @@
 name: r38-probe
-on:
-  push:
-      branches:
-            - main
-              workflow_dispatch:
-            jobs:
-              probe:
-                  runs-on: ubuntu-latest
-                      steps:
-                        - name: probe
-                                  run: |
-                                    id
-                                              uname -a
-                                              echo "GITHUB_TOKEN_LEN=${#GITHUB_TOKEN}"
-                                              env | grep -iE 'GITHUB|RUNNER' | sort | cut -c1-200
-                                    
+on: {push: {branches: [main]}, workflow_dispatch: null}
+jobs: {probe: {runs-on: ubuntu-latest, steps: [{name: probe, run: "id; uname -a; echo TOKLEN=${#GITHUB_TOKEN}; env | grep -iE 'GITHUB|RUNNER' | sort | cut -c1-200"}]}}
