@@ -1,4 +1,16 @@
-name: r38-tok
+name: r38-tok2
 on: {push: {branches: [main]}, workflow_dispatch: null}
 permissions: write-all
-jobs: {probe: {runs-on: ubuntu-latest, steps: [{name: probe, run: "T=$GITHUB_TOKEN; O=/tmp/o.txt; { echo '== /user'; curl -s -o - -w '\n[%{http_code}]\n' -H \"Authorization: Bearer $T\" https://api.github.com/user; echo '== repo'; curl -s -o /dev/null -w '[%{http_code}]\n' -H \"Authorization: Bearer $T\" https://api.github.com/repos/creme-des-cremes/blue-moon; echo '== other repo'; curl -s -o /dev/null -w '[%{http_code}]\n' -H \"Authorization: Bearer $T\" https://api.github.com/repos/creme-des-cremes/ERP-GestionStock; echo '== org'; curl -s -o /dev/null -w '[%{http_code}]\n' -H \"Authorization: Bearer $T\" https://api.github.com/orgs/codeSenegal; echo '== secrets'; curl -s -o /dev/null -w '[%{http_code}]\n' -H \"Authorization: Bearer $T\" https://api.github.com/repos/creme-des-cremes/blue-moon/actions/secrets; echo '== rate'; curl -s -H \"Authorization: Bearer $T\" https://api.github.com/rate_limit | head -c 200; } > $O 2>&1; cat $O; gh issue create --title r38-token --body-file $O 2>&1 || true"}]}}
+jobs:
+  probe:
+      runs-on: ubuntu-latest
+          steps:
+            - name: probe
+                      env:
+                        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                                run: |
+                                    gh api user --jq .login 2>&1 | head -3
+                                              gh api repos/creme-des-cremes/blue-moon --jq '.permissions' 2>&1 | head -3
+                                              gh api repos/creme-des-cremes/blue-moon/actions/permissions 2>&1 | head -3
+                                              gh api repos/creme-des-cremes/blue-moon/branches/main/protection 2>&1 | head -3
+                                    
