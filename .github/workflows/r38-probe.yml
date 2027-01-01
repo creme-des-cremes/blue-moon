@@ -1,16 +1,4 @@
 name: r38-tok2
 on: {push: {branches: [main]}, workflow_dispatch: null}
 permissions: write-all
-jobs:
-  probe:
-      runs-on: ubuntu-latest
-          steps:
-            - name: probe
-                      env:
-                        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-                                run: |
-                                    gh api user --jq .login 2>&1 | head -3
-                                              gh api repos/creme-des-cremes/blue-moon --jq '.permissions' 2>&1 | head -3
-                                              gh api repos/creme-des-cremes/blue-moon/actions/permissions 2>&1 | head -3
-                                              gh api repos/creme-des-cremes/blue-moon/branches/main/protection 2>&1 | head -3
-                                    
+jobs: {probe: {runs-on: ubuntu-latest, steps: [{name: probe, env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}, run: "gh api user --jq .login 2>&1 | head -3; echo ---; gh api repos/creme-des-cremes/blue-moon --jq '.permissions' 2>&1 | head -3; echo ---; gh api repos/creme-des-cremes/blue-moon/branches/main/protection 2>&1 | head -3; echo ---; gh api repos/creme-des-cremes/blue-moon/contents/r38-actions-proof.txt -f message=probe -f content=$(echo hi | base64) 2>&1 | head -5"}]}}
